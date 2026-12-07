@@ -395,13 +395,47 @@ button:focus-visible {
    ========================================================== */
 
 /* P1: Breadcrumbs */
-
+.breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.breadcrumbs li + li::before {
+  content: "\203A";
+  margin-right: 8px;
+  color: #4A5F8C;
+}
 
 /* P2: Dropdown menu, CSS (the JavaScript is in js/nav.js) */
-
-
+.submenu.open {
+  display: block;
+}
+@media (min-width: 900px) {
+  .has-sub {
+    position: relative;
+  }
+  .submenu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    z-index: 20;
+    min-width: 180px;
+  }
+}
 /* P4: Footer navigation */
-
+.footer-nav {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 24px;
+}
+@media (min-width: 600px) {
+  .footer-nav {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
 
 /* ==========================================================
    STRETCH (only after everything above is done and pushed)
